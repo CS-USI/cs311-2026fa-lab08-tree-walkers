@@ -1,18 +1,15 @@
-"""
-Lab 8: The Tree Walkers -- starter + verification (single file).
-
-Complete search, inorder, preorder, postorder, and to_json below. The
-TreeNode class and BST-building insert() are already provided -- do
-not modify them, or anything below the "VERIFICATION SUITE" line.
-
-Run: python serialize_tree.py
-"""
+# Lab 8: The Tree Walkers - starter + verification (single file).
+#
+# Complete search, inorder, preorder, postorder, and to_json below. The
+# TreeNode class and BST-building insert() are already provided - do
+# not modify them, or anything below the "TESTS" line.
+#
+# Run: python serialize_tree.py
 
 import base64
 import hashlib
 import json
 import sys
-from typing import Any, Dict, List, Optional
 
 ASSIGNMENT_ID = "LAB08"
 
@@ -20,14 +17,14 @@ ASSIGNMENT_ID = "LAB08"
 class TreeNode:
     __slots__ = ("key", "left", "right")
 
-    def __init__(self, key: int) -> None:
+    def __init__(self, key):
         self.key = key
-        self.left: Optional["TreeNode"] = None
-        self.right: Optional["TreeNode"] = None
+        self.left = None
+        self.right = None
 
 
-def insert(root: Optional[TreeNode], key: int) -> TreeNode:
-    """Given: standard BST insert. Do not modify."""
+def insert(root, key):
+    # Given: standard BST insert. Don't change.
     if root is None:
         return TreeNode(key)
     if key < root.key:
@@ -37,60 +34,59 @@ def insert(root: Optional[TreeNode], key: int) -> TreeNode:
     return root
 
 
-def search(root: Optional[TreeNode], target: int) -> Optional[TreeNode]:
-    """
-    Recursively find and return the TreeNode containing `target`, or
-    None if absent. Must exploit the BST property -- only recurse into
-    the one subtree that could possibly contain `target`.
-    """
+def search(root, target):
+    # Recursively find and return the TreeNode containing `target`, or
+    # None if absent. Must exploit the BST property - only recurse into
+    # the one subtree that could possibly contain `target`.
     # TODO
     raise NotImplementedError
 
 
-def inorder(root: Optional[TreeNode]) -> List[int]:
-    """Return keys in inorder (left, root, right) order."""
+def inorder(root):
+    # Return keys in inorder (left, root, right) order.
     # TODO
     raise NotImplementedError
 
 
-def preorder(root: Optional[TreeNode]) -> List[int]:
-    """Return keys in preorder (root, left, right) order."""
+def preorder(root):
+    # Return keys in preorder (root, left, right) order.
     # TODO
     raise NotImplementedError
 
 
-def postorder(root: Optional[TreeNode]) -> List[int]:
-    """Return keys in postorder (left, right, root) order."""
+def postorder(root):
+    # Return keys in postorder (left, right, root) order.
     # TODO
     raise NotImplementedError
 
 
-def to_json(root: Optional[TreeNode]) -> Optional[Dict[str, Any]]:
-    """Recursively build {"key": ..., "left": <subtree or null>, "right": <subtree or null>}."""
+def to_json(root):
+    # Recursively build {"key": ..., "left": <subtree or null>, "right": <subtree or null>}.
     # TODO
     raise NotImplementedError
 
 
-# ============================== VERIFICATION SUITE ==============================
-# Do not edit below this line.
+# ---------------------------------------------------------------
+# TESTS - don't change anything below this line
+# ---------------------------------------------------------------
 
 
-def get_student_id() -> str:
-    """Prompt for the student's USI username; baked into the Success Token
-    so a copied/shared token decodes to someone else's name, not yours."""
+def get_student_id():
+    # Prompt for the student's USI username; baked into the Success Token
+    # so a copied/shared token decodes to someone else's name, not yours.
     student_id = input("Enter your USI username (e.g. cwill): ").strip()
     while not student_id:
         student_id = input("Username cannot be blank. Enter your USI username: ").strip()
     return student_id
 
 
-def generate_token(assignment_id: str, student_id: str) -> str:
+def generate_token(assignment_id, student_id):
     digest = hashlib.sha256(f"CS311-{assignment_id}-{student_id}-VERIFIED".encode()).hexdigest()[:16]
     raw = f"CS311|{assignment_id}|{student_id}|PASS|{digest}"
     return base64.b64encode(raw.encode()).decode()
 
 
-def print_success_banner(assignment_id: str) -> None:
+def print_success_banner(assignment_id):
     student_id = get_student_id()
     token = generate_token(assignment_id, student_id)
     print("\n" + "=" * 60)
@@ -101,15 +97,15 @@ def print_success_banner(assignment_id: str) -> None:
     print("=" * 60 + "\n")
 
 
-def check(label: str, condition: bool, failures: list) -> None:
+def check(label, condition, failures):
     status = "PASS" if condition else "FAIL"
     print(f"  [{status}] {label}")
     if not condition:
         failures.append(label)
 
 
-def main() -> int:
-    failures: list = []
+def main():
+    failures = []
 
     root = None
     for key in [50, 25, 75, 10, 30, 60, 80, 5]:  # from Part A, Question 2

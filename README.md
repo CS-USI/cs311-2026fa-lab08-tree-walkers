@@ -4,18 +4,18 @@ The lab is due Wednesday, October 21, 2026, at 11:59 PM Central under the approv
 
 ## Start
 
-Use **Use this template** to make a repository under your own GitHub account, then clone your repository. If the instructor repository is not a template, clone it and change the remotes before pushing:
+Use **Use this template** to make a repository under your own GitHub account, then clone your repository. If the instructor repository isn't a template, clone it and change the remotes before pushing:
 
 ```sh
 git clone https://github.com/CS-USI/cs311-2026fa-lab08-tree-walkers.git
-cd cs311-lab08-tree-walkers
+cd cs311-2026fa-lab08-tree-walkers
 git remote rename origin upstream
 git remote add origin <your-repository-url>
 git remote -v
 git push -u origin <your-branch>
 ```
 
-Confirm `origin` points to your own repository. Do not push to the instructor starter.
+Confirm `origin` points to your own repository. Don't push to the instructor starter.
 
 ## Build and check
 
